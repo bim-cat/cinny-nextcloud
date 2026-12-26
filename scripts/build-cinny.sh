@@ -21,6 +21,7 @@ git -C "$src" fetch -q --depth 1 "$(pin repository)" "$commit"
 git -C "$src" checkout -q --force "$commit"
 # Fails if the patch does not match the pinned version
 git -C "$src" apply "$root/patches/branding.patch"
+cp -r "$root/branding/." "$src/"
 
 cd "$src"
 printf "export default {\n  base: '%s',\n};\n" "$placeholder" > build.config.ts

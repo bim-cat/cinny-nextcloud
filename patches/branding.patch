@@ -1,5 +1,5 @@
 diff --git a/index.html b/index.html
-index 2eefeee..cd32635 100644
+index 2eefeee..f9ccb88 100644
 --- a/index.html
 +++ b/index.html
 @@ -4,8 +4,8 @@
@@ -13,16 +13,22 @@ index 2eefeee..cd32635 100644
      <meta name="author" content="Ajay Bura" />
      <meta
        name="description"
-@@ -16,7 +16,7 @@
+@@ -16,74 +16,23 @@
        content="cinny, cinnyapp, cinnychat, matrix, matrix client, matrix.org, element"
      />
  
 -    <meta property="og:title" content="Cinny" />
 +    <meta property="og:title" content="BC Chat" />
      <meta property="og:url" content="https://cinny.in" />
-     <meta property="og:image" content="https://cinny.in/assets/favicon-48x48.png" />
+-    <meta property="og:image" content="https://cinny.in/assets/favicon-48x48.png" />
      <meta
-@@ -29,8 +29,8 @@
+       property="og:description"
+       content="A Matrix client where you can enjoy the conversation using simple, elegant and secure interface protected by e2ee with the power of open source."
+     />
+     <meta name="theme-color" content="#000000" />
+ 
+-    <link id="favicon" rel="shortcut icon" href="./public/favicon.ico" />
++    <link id="favicon" rel="shortcut icon" href="./public/res/svg/cinny.svg" />
  
      <link rel="manifest" href="/manifest.json" />
      <meta name="mobile-web-app-capable" content="yes" />
@@ -33,6 +39,59 @@ index 2eefeee..cd32635 100644
      <meta name="apple-mobile-web-app-capable" content="yes" />
      <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
  
+-    <link
+-      rel="apple-touch-icon"
+-      sizes="57x57"
+-      href="./public/res/apple/apple-touch-icon-57x57.png"
+-    />
+-    <link
+-      rel="apple-touch-icon"
+-      sizes="60x60"
+-      href="./public/res/apple/apple-touch-icon-60x60.png"
+-    />
+-    <link
+-      rel="apple-touch-icon"
+-      sizes="72x72"
+-      href="./public/res/apple/apple-touch-icon-72x72.png"
+-    />
+-    <link
+-      rel="apple-touch-icon"
+-      sizes="76x76"
+-      href="./public/res/apple/apple-touch-icon-76x76.png"
+-    />
+-    <link
+-      rel="apple-touch-icon"
+-      sizes="114x114"
+-      href="./public/res/apple/apple-touch-icon-114x114.png"
+-    />
+-    <link
+-      rel="apple-touch-icon"
+-      sizes="120x120"
+-      href="./public/res/apple/apple-touch-icon-120x120.png"
+-    />
+-    <link
+-      rel="apple-touch-icon"
+-      sizes="144x144"
+-      href="./public/res/apple/apple-touch-icon-144x144.png"
+-    />
+-    <link
+-      rel="apple-touch-icon"
+-      sizes="152x152"
+-      href="./public/res/apple/apple-touch-icon-152x152.png"
+-    />
+-    <link
+-      rel="apple-touch-icon"
+-      sizes="167x167"
+-      href="./public/res/apple/apple-touch-icon-167x167.png"
+-    />
+-    <link
+-      rel="apple-touch-icon"
+-      sizes="180x180"
+-      href="./public/res/apple/apple-touch-icon-180x180.png"
+-    />
+   </head>
+   <body id="appBody">
+     <script>
 diff --git a/public/manifest.json b/public/manifest.json
 index acdcd00..e439def 100644
 --- a/public/manifest.json
@@ -74,28 +133,55 @@ index a708448..22c6d4d 100644
        <Text as="a" size="T300" href="https://matrix.org" target="_blank" rel="noreferrer">
          Powered by Matrix
 diff --git a/src/app/components/auth-layout/AuthLayout.tsx b/src/app/components/auth-layout/AuthLayout.tsx
-index 525298f..f3d9d23 100644
+index 525298f..9df89ce 100644
 --- a/src/app/components/auth-layout/AuthLayout.tsx
 +++ b/src/app/components/auth-layout/AuthLayout.tsx
-@@ -17,7 +17,7 @@ import CinnySVG from '../../../../public/res/svg/cinny.svg';
+@@ -13,11 +13,11 @@ import classNames from 'classnames';
+ 
+ import * as css from './styles.css';
+ import * as PatternsCss from '../../styles/Patterns.css';
+-import CinnySVG from '../../../../public/res/svg/cinny.svg';
++import { Logo } from '../logo/Logo';
  import { AuthFooter } from './AuthFooter';
  
  export function AuthLogo({ large }: { large?: boolean }) {
 -  return <img className={css.AuthLogo({ large })} src={CinnySVG} alt="Cinny Logo" />;
-+  return <img className={css.AuthLogo({ large })} src={CinnySVG} alt="BC Chat Logo" />;
++  return <Logo className={css.AuthLogo({ large })} />;
  }
  
  type AuthLayoutProps = {
+diff --git a/src/app/components/auth-layout/styles.css.ts b/src/app/components/auth-layout/styles.css.ts
+index 20e86f9..b2df1fb 100644
+--- a/src/app/components/auth-layout/styles.css.ts
++++ b/src/app/components/auth-layout/styles.css.ts
+@@ -38,8 +38,6 @@ export const AuthLogo = recipe({
+     {
+       width: toRem(26),
+       height: toRem(26),
+-
+-      borderRadius: '50%',
+     },
+   ],
+   variants: {
 diff --git a/src/app/components/splash-screen/SplashScreen.tsx b/src/app/components/splash-screen/SplashScreen.tsx
-index e636ab7..951e983 100644
+index e636ab7..222eee6 100644
 --- a/src/app/components/splash-screen/SplashScreen.tsx
 +++ b/src/app/components/splash-screen/SplashScreen.tsx
+@@ -12,7 +12,7 @@ import React, { ReactNode } from 'react';
+ import classNames from 'classnames';
+ import * as patternsCSS from '../../styles/Patterns.css';
+ import * as css from './SplashScreen.css';
+-import CinnySVG from '../../../../public/res/svg/cinny.svg';
++import { Logo } from '../logo/Logo';
+ 
+ type SplashScreenProps = {
+   footer?: ReactNode;
 @@ -26,9 +26,9 @@ export function SplashScreen({ footer, children }: SplashScreenProps) {
      >
        {children || (
          <Box grow="Yes" direction="Column" alignItems="Center" justifyContent="Center" gap="400">
 -          <img className={css.SplashLogo} src={CinnySVG} alt="Cinny Logo" />
-+          <img className={css.SplashLogo} src={CinnySVG} alt="BC Chat Logo" />
++          <Logo className={css.SplashLogo} />
            <Text size="H2" align="Center">
 -            Cinny
 +            BC Chat
@@ -103,16 +189,28 @@ index e636ab7..951e983 100644
          </Box>
        )}
 diff --git a/src/app/features/settings/about/About.tsx b/src/app/features/settings/about/About.tsx
-index 5d60067..f4042d4 100644
+index 5d60067..4220872 100644
 --- a/src/app/features/settings/about/About.tsx
 +++ b/src/app/features/settings/about/About.tsx
-@@ -53,22 +53,25 @@ export function About({ requestClose }: AboutProps) {
-                   <img
-                     style={{ width: toRem(60), height: toRem(60) }}
-                     src={CinnySVG}
+@@ -13,7 +13,7 @@ import { Page, PageContent, PageHeader } from '../../../components/page';
+ import { SequenceCard } from '../../../components/sequence-card';
+ import { SequenceCardStyle } from '../styles.css';
+ import { SettingTile } from '../../../components/setting-tile';
+-import CinnySVG from '../../../../../public/res/svg/cinny.svg';
++import { Logo } from '../../../components/logo/Logo';
+ import { clearNavToActivePathStore } from '../../../state/navToActivePath';
+ import { useClient } from '../../../hooks/useClient';
+ 
+@@ -50,25 +50,24 @@ export function About({ requestClose }: AboutProps) {
+             <Box direction="Column" gap="700">
+               <Box gap="400">
+                 <Box shrink="No">
+-                  <img
+-                    style={{ width: toRem(60), height: toRem(60) }}
+-                    src={CinnySVG}
 -                    alt="Cinny logo"
-+                    alt="BC Chat logo"
-                   />
+-                  />
++                  <Logo size={toRem(60)} />
                  </Box>
                  <Box direction="Column" gap="300">
                    <Box direction="Column" gap="100">
@@ -139,7 +237,7 @@ index 5d60067..f4042d4 100644
                        rel="noreferrer noopener"
                        target="_blank"
                        variant="Secondary"
-@@ -90,7 +93,7 @@ export function About({ requestClose }: AboutProps) {
+@@ -90,7 +89,7 @@ export function About({ requestClose }: AboutProps) {
                        radii="300"
                        before={<Icon src={Icons.Heart} size="100" filled />}
                      >
@@ -188,12 +286,32 @@ index 5bd5dec..3790769 100644
            {sessions.length > 0 && (
              <Chip
 diff --git a/src/app/pages/client/ClientNonUIFeatures.tsx b/src/app/pages/client/ClientNonUIFeatures.tsx
-index bc9549b..001b3f6 100644
+index bc9549b..e48af0a 100644
 --- a/src/app/pages/client/ClientNonUIFeatures.tsx
 +++ b/src/app/pages/client/ClientNonUIFeatures.tsx
-@@ -142,7 +142,7 @@ function MessageNotifications() {
+@@ -14,6 +14,7 @@ import { useSetting } from '../../state/hooks/settings';
+ import { roomToNotificationsAtom } from '../../state/room/roomToNotifications';
+ import { notificationPermission, setFavicon, tryNotify } from '../../utils/dom';
+ import LogoSVG from '../../../../public/res/svg/cinny.svg';
++import LogoPNG from '../../../../public/res/android/android-chrome-192x192.png';
+ import LogoUnreadSVG from '../../../../public/res/svg/cinny-unread.svg';
+ import LogoHighlightSVG from '../../../../public/res/svg/cinny-highlight.svg';
+ import { getRoomsTotalNotifications } from '../../state/hooks/roomNotifications';
+@@ -80,7 +81,7 @@ function InviteNotifications() {
+   const notify = useCallback(
+     (count: number) => {
+       const noti = new window.Notification('Invitation', {
+-        icon: LogoSVG,
++        icon: LogoPNG,
+         badge: LogoSVG,
+         body: `You have ${count} new invitation request.`,
+         silent: true,
+@@ -140,9 +141,9 @@ function MessageNotifications() {
+   const notify = useCallback(
+     (total: number) => {
        const noti = new window.Notification(total === 1 ? 'New message' : `${total} new messages`, {
-         icon: LogoSVG,
+-        icon: LogoSVG,
++        icon: LogoPNG,
          badge: LogoSVG,
 -        body: 'You have unread notifications in Cinny.',
 +        body: 'You have unread notifications in BC Chat.',
@@ -201,16 +319,25 @@ index bc9549b..001b3f6 100644
          tag: 'cinny-messages',
        });
 diff --git a/src/app/pages/client/WelcomePage.tsx b/src/app/pages/client/WelcomePage.tsx
-index 0bb6cc5..d3d1065 100644
+index 0bb6cc5..ea604db 100644
 --- a/src/app/pages/client/WelcomePage.tsx
 +++ b/src/app/pages/client/WelcomePage.tsx
+@@ -10,7 +10,7 @@ Please see LICENSE file in root of repository for full details.
+ import React from 'react';
+ import { Box, Button, Icon, Icons, Text, config, toRem } from 'folds';
+ import { Page, PageHero, PageHeroSection } from '../../components/page';
+-import CinnySVG from '../../../../public/res/svg/cinny.svg';
++import { Logo } from '../../components/logo/Logo';
+ 
+ export function WelcomePage() {
+   return (
 @@ -23,11 +23,11 @@ export function WelcomePage() {
        >
          <PageHeroSection>
            <PageHero
 -            icon={<img width="70" height="70" src={CinnySVG} alt="Cinny Logo" />}
 -            title="Welcome to Cinny"
-+            icon={<img width="70" height="70" src={CinnySVG} alt="BC Chat Logo" />}
++            icon={<Logo size="70" />}
 +            title="Welcome to BC Chat"
              subTitle={
                <span>

@@ -25,7 +25,7 @@ npm run package       # creates build/cinny.tar.gz
 
 Extract the archive into an apps directory of Nextcloud and run `occ app:enable cinny`.
 
-To update Cinny, change `version` and `commit` in `cinny.json` and build again. The name BC Chat is set by `patches/branding.patch`, which may have to be adapted to the new version.
+To update Cinny, change `version` and `commit` in `cinny.json` and build again. The name BC Chat is set by `patches/branding.patch` and the logo by the files in `branding/`. The patch may have to be adapted to the new version.
 
 The app id is `cinny`, so the URL is `/apps/cinny` and `occ` commands use this name.
 

@@ -3,6 +3,7 @@
 ## 0.2.0 – Unreleased
 
 - Renamed the app to BC Chat in the whole user interface. The app id is still `cinny`.
+- New logo, black in light themes and white in dark themes
 
 ## 0.1.0 – Unreleased
 
