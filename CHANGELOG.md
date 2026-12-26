@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 – Unreleased
+
+- Renamed the app to BC Chat in the whole user interface. The app id is still `cinny`.
+
 ## 0.1.0 – Unreleased
 
 - Cinny 5.0.3 inside Nextcloud

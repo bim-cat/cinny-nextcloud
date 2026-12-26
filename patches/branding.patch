@@ -1,0 +1,262 @@
+diff --git a/index.html b/index.html
+index 2eefeee..cd32635 100644
+--- a/index.html
++++ b/index.html
+@@ -4,8 +4,8 @@
+     <meta charset="UTF-8" />
+     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+-    <title>Cinny</title>
+-    <meta name="name" content="Cinny" />
++    <title>BC Chat</title>
++    <meta name="name" content="BC Chat" />
+     <meta name="author" content="Ajay Bura" />
+     <meta
+       name="description"
+@@ -16,7 +16,7 @@
+       content="cinny, cinnyapp, cinnychat, matrix, matrix client, matrix.org, element"
+     />
+ 
+-    <meta property="og:title" content="Cinny" />
++    <meta property="og:title" content="BC Chat" />
+     <meta property="og:url" content="https://cinny.in" />
+     <meta property="og:image" content="https://cinny.in/assets/favicon-48x48.png" />
+     <meta
+@@ -29,8 +29,8 @@
+ 
+     <link rel="manifest" href="/manifest.json" />
+     <meta name="mobile-web-app-capable" content="yes" />
+-    <meta name="application-name" content="Cinny" />
+-    <meta name="apple-mobile-web-app-title" content="Cinny" />
++    <meta name="application-name" content="BC Chat" />
++    <meta name="apple-mobile-web-app-title" content="BC Chat" />
+     <meta name="apple-mobile-web-app-capable" content="yes" />
+     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+ 
+diff --git a/public/manifest.json b/public/manifest.json
+index acdcd00..e439def 100644
+--- a/public/manifest.json
++++ b/public/manifest.json
+@@ -1,6 +1,6 @@
+ {
+-  "name": "Cinny",
+-  "short_name": "Cinny",
++  "name": "BC Chat",
++  "short_name": "BC Chat",
+   "description": "Yet another matrix client",
+   "dir": "auto",
+   "lang": "en-US",
+diff --git a/src/app/components/auth-layout/AuthFooter.tsx b/src/app/components/auth-layout/AuthFooter.tsx
+index a708448..22c6d4d 100644
+--- a/src/app/components/auth-layout/AuthFooter.tsx
++++ b/src/app/components/auth-layout/AuthFooter.tsx
+@@ -14,8 +14,8 @@ import * as css from './styles.css';
+ export function AuthFooter() {
+   return (
+     <Box className={css.AuthFooter} justifyContent="Center" gap="400" wrap="Wrap">
+-      <Text as="a" size="T300" href="https://cinny.in" target="_blank" rel="noreferrer">
+-        About
++      <Text as="a" size="T300" href="https://github.com/bim-cat/cinny-nextcloud" target="_blank" rel="noreferrer">
++        Source Code
+       </Text>
+       <Text
+         as="a"
+@@ -24,10 +24,7 @@ export function AuthFooter() {
+         target="_blank"
+         rel="noreferrer"
+       >
+-        v5.0.3
+-      </Text>
+-      <Text as="a" size="T300" href="https://twitter.com/cinnyapp" target="_blank" rel="noreferrer">
+-        Twitter
++        Based on Cinny v5.0.3
+       </Text>
+       <Text as="a" size="T300" href="https://matrix.org" target="_blank" rel="noreferrer">
+         Powered by Matrix
+diff --git a/src/app/components/auth-layout/AuthLayout.tsx b/src/app/components/auth-layout/AuthLayout.tsx
+index 525298f..f3d9d23 100644
+--- a/src/app/components/auth-layout/AuthLayout.tsx
++++ b/src/app/components/auth-layout/AuthLayout.tsx
+@@ -17,7 +17,7 @@ import CinnySVG from '../../../../public/res/svg/cinny.svg';
+ import { AuthFooter } from './AuthFooter';
+ 
+ export function AuthLogo({ large }: { large?: boolean }) {
+-  return <img className={css.AuthLogo({ large })} src={CinnySVG} alt="Cinny Logo" />;
++  return <img className={css.AuthLogo({ large })} src={CinnySVG} alt="BC Chat Logo" />;
+ }
+ 
+ type AuthLayoutProps = {
+diff --git a/src/app/components/splash-screen/SplashScreen.tsx b/src/app/components/splash-screen/SplashScreen.tsx
+index e636ab7..951e983 100644
+--- a/src/app/components/splash-screen/SplashScreen.tsx
++++ b/src/app/components/splash-screen/SplashScreen.tsx
+@@ -26,9 +26,9 @@ export function SplashScreen({ footer, children }: SplashScreenProps) {
+     >
+       {children || (
+         <Box grow="Yes" direction="Column" alignItems="Center" justifyContent="Center" gap="400">
+-          <img className={css.SplashLogo} src={CinnySVG} alt="Cinny Logo" />
++          <img className={css.SplashLogo} src={CinnySVG} alt="BC Chat Logo" />
+           <Text size="H2" align="Center">
+-            Cinny
++            BC Chat
+           </Text>
+         </Box>
+       )}
+diff --git a/src/app/features/settings/about/About.tsx b/src/app/features/settings/about/About.tsx
+index 5d60067..f4042d4 100644
+--- a/src/app/features/settings/about/About.tsx
++++ b/src/app/features/settings/about/About.tsx
+@@ -53,22 +53,25 @@ export function About({ requestClose }: AboutProps) {
+                   <img
+                     style={{ width: toRem(60), height: toRem(60) }}
+                     src={CinnySVG}
+-                    alt="Cinny logo"
++                    alt="BC Chat logo"
+                   />
+                 </Box>
+                 <Box direction="Column" gap="300">
+                   <Box direction="Column" gap="100">
+-                    <Box gap="100" alignItems="End">
+-                      <Text size="H3">Cinny</Text>
+-                      <Text size="T200">v5.0.3</Text>
+-                    </Box>
+-                    <Text>Yet another matrix client.</Text>
++                    <Text size="H3">BC Chat</Text>
++                    <Text>
++                      Based on{' '}
++                      <a href="https://cinny.in" target="_blank" rel="noreferrer noopener">
++                        Cinny
++                      </a>{' '}
++                      v5.0.3, © Ajay Bura and contributors, AGPL-3.0.
++                    </Text>
+                   </Box>
+ 
+                   <Box gap="200" wrap="Wrap">
+                     <Button
+                       as="a"
+-                      href="https://github.com/cinnyapp/cinny"
++                      href="https://github.com/bim-cat/cinny-nextcloud"
+                       rel="noreferrer noopener"
+                       target="_blank"
+                       variant="Secondary"
+@@ -90,7 +93,7 @@ export function About({ requestClose }: AboutProps) {
+                       radii="300"
+                       before={<Icon src={Icons.Heart} size="100" filled />}
+                     >
+-                      <Text size="B300">Support</Text>
++                      <Text size="B300">Support Cinny</Text>
+                     </Button>
+                   </Box>
+                 </Box>
+diff --git a/src/app/features/settings/notifications/SystemNotification.tsx b/src/app/features/settings/notifications/SystemNotification.tsx
+index 912f8a0..8df9d51 100644
+--- a/src/app/features/settings/notifications/SystemNotification.tsx
++++ b/src/app/features/settings/notifications/SystemNotification.tsx
+@@ -39,7 +39,7 @@ function EmailNotification() {
+                 device_display_name: email,
+                 lang: 'en',
+                 data: {
+-                  brand: 'Cinny', // brand field is not in spec.
++                  brand: 'BC Chat', // brand field is not in spec.
+                 } as PusherData,
+                 append: true,
+               },
+diff --git a/src/app/pages/AccountSelector.tsx b/src/app/pages/AccountSelector.tsx
+index e7710d7..c57a027 100644
+--- a/src/app/pages/AccountSelector.tsx
++++ b/src/app/pages/AccountSelector.tsx
+@@ -144,7 +144,7 @@ export function AccountSelector() {
+           <AuthLogo large />
+           <Box direction="Column" gap="100" alignItems="Center">
+             <Text size="H3" priority="400" align="Center">
+-              Welcome to Cinny
++              Welcome to BC Chat
+             </Text>
+             <Text size="T300" priority="400" align="Center">
+               Choose an account to continue.
+diff --git a/src/app/pages/auth/AuthRoot.tsx b/src/app/pages/auth/AuthRoot.tsx
+index 5bd5dec..3790769 100644
+--- a/src/app/pages/auth/AuthRoot.tsx
++++ b/src/app/pages/auth/AuthRoot.tsx
+@@ -138,7 +138,7 @@ export function AuthRoot() {
+         <Box grow="Yes" direction="Row" gap="300" alignItems="Center">
+           <AuthLogo />
+           <Box grow="Yes">
+-            <Text size="H3">Cinny</Text>
++            <Text size="H3">BC Chat</Text>
+           </Box>
+           {sessions.length > 0 && (
+             <Chip
+diff --git a/src/app/pages/client/ClientNonUIFeatures.tsx b/src/app/pages/client/ClientNonUIFeatures.tsx
+index bc9549b..001b3f6 100644
+--- a/src/app/pages/client/ClientNonUIFeatures.tsx
++++ b/src/app/pages/client/ClientNonUIFeatures.tsx
+@@ -142,7 +142,7 @@ function MessageNotifications() {
+       const noti = new window.Notification(total === 1 ? 'New message' : `${total} new messages`, {
+         icon: LogoSVG,
+         badge: LogoSVG,
+-        body: 'You have unread notifications in Cinny.',
++        body: 'You have unread notifications in BC Chat.',
+         silent: true,
+         tag: 'cinny-messages',
+       });
+diff --git a/src/app/pages/client/WelcomePage.tsx b/src/app/pages/client/WelcomePage.tsx
+index 0bb6cc5..d3d1065 100644
+--- a/src/app/pages/client/WelcomePage.tsx
++++ b/src/app/pages/client/WelcomePage.tsx
+@@ -23,11 +23,11 @@ export function WelcomePage() {
+       >
+         <PageHeroSection>
+           <PageHero
+-            icon={<img width="70" height="70" src={CinnySVG} alt="Cinny Logo" />}
+-            title="Welcome to Cinny"
++            icon={<img width="70" height="70" src={CinnySVG} alt="BC Chat Logo" />}
++            title="Welcome to BC Chat"
+             subTitle={
+               <span>
+-                Yet another matrix client.{' '}
++                Based on Cinny{' '}
+                 <a
+                   href="https://github.com/cinnyapp/cinny/releases"
+                   target="_blank"
+@@ -42,7 +42,7 @@ export function WelcomePage() {
+               <Box grow="Yes" style={{ maxWidth: toRem(300) }} direction="Column" gap="300">
+                 <Button
+                   as="a"
+-                  href="https://github.com/cinnyapp/cinny"
++                  href="https://github.com/bim-cat/cinny-nextcloud"
+                   target="_blank"
+                   rel="noreferrer noopener"
+                   before={<Icon size="200" src={Icons.Code} />}
+@@ -60,7 +60,7 @@ export function WelcomePage() {
+                   before={<Icon size="200" src={Icons.Heart} />}
+                 >
+                   <Text as="span" size="B400" truncate>
+-                    Support
++                    Support Cinny
+                   </Text>
+                 </Button>
+               </Box>
+diff --git a/src/app/utils/user-agent.ts b/src/app/utils/user-agent.ts
+index b523deb..ce5c542 100644
+--- a/src/app/utils/user-agent.ts
++++ b/src/app/utils/user-agent.ts
+@@ -26,14 +26,14 @@ export const getInitialDeviceDisplayName = (): string => {
+   const osName = ua().os.name;
+ 
+   if (browserName && osName) {
+-    return `Cinny Web - ${ua().browser.name} (${ua().os.name})`;
++    return `BC Chat Web - ${ua().browser.name} (${ua().os.name})`;
+   }
+   if (browserName) {
+-    return `Cinny Web - ${ua().browser.name}`;
++    return `BC Chat Web - ${ua().browser.name}`;
+   }
+   if (osName) {
+-    return `Cinny Web (${ua().os.name})`;
++    return `BC Chat Web (${ua().os.name})`;
+   }
+ 
+-  return 'Cinny Web';
++  return 'BC Chat Web';
+ };

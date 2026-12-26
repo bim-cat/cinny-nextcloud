@@ -1,14 +1,14 @@
-# Cinny for Nextcloud
+# BC Chat for Nextcloud
 
-The Matrix client [Cinny](https://github.com/cinnyapp/cinny) as a Nextcloud app, similar to what [Element for Nextcloud](https://github.com/gary-kim/riotchat) does for Element. It contains only the client; you need an account on a Matrix homeserver.
+BC Chat is the Matrix client [Cinny](https://github.com/cinnyapp/cinny) as a Nextcloud app, similar to what [Element for Nextcloud](https://github.com/gary-kim/riotchat) does for Element. It contains only the client; you need an account on a Matrix homeserver.
 
 Not affiliated with or endorsed by the Cinny project.
 
 ## Features
 
-- Cinny in the Nextcloud navigation, including encrypted chats and calls
+- BC Chat in the Nextcloud navigation, including encrypted chats and calls
 - Links to rooms: the address bar follows the location inside of Cinny
-- Admin settings (*Administration settings → Cinny*): homeservers, featured communities, single sign-on, or a custom `config.json`
+- Admin settings (*Administration settings → BC Chat*): homeservers, featured communities, single sign-on, or a custom `config.json`
 - Single sign-on: leaves Nextcloud for the login page and returns afterwards
 - Logging out of Nextcloud removes the Matrix session from the browser. Users need their recovery key or another device to read encrypted messages after the next login.
 
@@ -25,7 +25,9 @@ npm run package       # creates build/cinny.tar.gz
 
 Extract the archive into an apps directory of Nextcloud and run `occ app:enable cinny`.
 
-To update Cinny, change `version` and `commit` in `cinny.json` and build again.
+To update Cinny, change `version` and `commit` in `cinny.json` and build again. The name BC Chat is set by `patches/branding.patch`, which may have to be adapted to the new version.
+
+The app id is `cinny`, so the URL is `/apps/cinny` and `occ` commands use this name.
 
 ## Requirements on the server
 

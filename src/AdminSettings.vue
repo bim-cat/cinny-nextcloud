@@ -95,7 +95,7 @@ async function save() {
 		<template v-if="!useCustomJson">
 			<NcSettingsSection
 				:name="t('cinny', 'Homeservers')"
-				:description="t('cinny', 'This app contains Cinny {version}.', { version })">
+				:description="t('cinny', 'BC Chat is based on Cinny {version}.', { version })">
 				<NcTextArea
 					v-model="form.homeservers"
 					:label="labels.homeservers"
@@ -154,7 +154,7 @@ async function save() {
 
 		<NcSettingsSection
 			:name="t('cinny', 'Custom configuration')"
-			:description="t('cinny', 'Replaces the homeserver and community settings with your own config.json for Cinny.')">
+			:description="t('cinny', 'Replaces the homeserver and community settings with your own config.json for BC Chat.')">
 			<NcCheckboxRadioSwitch
 				:model-value="useCustomJson"
 				type="switch"
