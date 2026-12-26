@@ -19,7 +19,7 @@ This project is not affiliated with or endorsed by the Cinny project. The upstre
     <bugs>https://github.com/bim-cat/cinny-nextcloud/issues</bugs>
     <repository type="git">https://github.com/bim-cat/cinny-nextcloud.git</repository>
     <dependencies>
-        <nextcloud min-version="32" max-version="33"/>
+        <nextcloud min-version="32" max-version="35"/>
     </dependencies>
     <settings>
         <admin>OCA\Cinny\Settings\Admin</admin>

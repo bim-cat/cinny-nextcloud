@@ -29,7 +29,7 @@ To update Cinny, change `version` and `commit` in `cinny.json` and build again.
 
 ## Requirements on the server
 
-- Nextcloud 32 or 33, served over HTTPS (browsers require it for encryption and calls)
+- Nextcloud 32 to 35, served over HTTPS (browsers require it for encryption and calls)
 - URLs starting with `/index.php/` have to reach PHP, which is the case with the web server configurations from the Nextcloud documentation
 - With single sign-on, the homeserver may ask users to confirm the redirect to your Nextcloud, unless it is on its allow list (`sso.client_whitelist` in Synapse)
 
