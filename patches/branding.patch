@@ -8,8 +8,8 @@ index 2eefeee..f9ccb88 100644
      <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
 -    <title>Cinny</title>
 -    <meta name="name" content="Cinny" />
-+    <title>BC Chat</title>
-+    <meta name="name" content="BC Chat" />
++    <title>Chat</title>
++    <meta name="name" content="Chat" />
      <meta name="author" content="Ajay Bura" />
      <meta
        name="description"
@@ -18,7 +18,7 @@ index 2eefeee..f9ccb88 100644
      />
  
 -    <meta property="og:title" content="Cinny" />
-+    <meta property="og:title" content="BC Chat" />
++    <meta property="og:title" content="Chat" />
      <meta property="og:url" content="https://cinny.in" />
 -    <meta property="og:image" content="https://cinny.in/assets/favicon-48x48.png" />
      <meta
@@ -34,8 +34,8 @@ index 2eefeee..f9ccb88 100644
      <meta name="mobile-web-app-capable" content="yes" />
 -    <meta name="application-name" content="Cinny" />
 -    <meta name="apple-mobile-web-app-title" content="Cinny" />
-+    <meta name="application-name" content="BC Chat" />
-+    <meta name="apple-mobile-web-app-title" content="BC Chat" />
++    <meta name="application-name" content="Chat" />
++    <meta name="apple-mobile-web-app-title" content="Chat" />
      <meta name="apple-mobile-web-app-capable" content="yes" />
      <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
  
@@ -100,8 +100,8 @@ index acdcd00..e439def 100644
  {
 -  "name": "Cinny",
 -  "short_name": "Cinny",
-+  "name": "BC Chat",
-+  "short_name": "BC Chat",
++  "name": "Chat",
++  "short_name": "Chat",
    "description": "Yet another matrix client",
    "dir": "auto",
    "lang": "en-US",
@@ -184,7 +184,7 @@ index e636ab7..222eee6 100644
 +          <Logo className={css.SplashLogo} />
            <Text size="H2" align="Center">
 -            Cinny
-+            BC Chat
++            Chat
            </Text>
          </Box>
        )}
@@ -219,7 +219,7 @@ index 5d60067..4220872 100644
 -                      <Text size="T200">v5.0.3</Text>
 -                    </Box>
 -                    <Text>Yet another matrix client.</Text>
-+                    <Text size="H3">BC Chat</Text>
++                    <Text size="H3">Chat</Text>
 +                    <Text>
 +                      Based on{' '}
 +                      <a href="https://cinny.in" target="_blank" rel="noreferrer noopener">
@@ -255,7 +255,7 @@ index 912f8a0..8df9d51 100644
                  lang: 'en',
                  data: {
 -                  brand: 'Cinny', // brand field is not in spec.
-+                  brand: 'BC Chat', // brand field is not in spec.
++                  brand: 'Chat', // brand field is not in spec.
                  } as PusherData,
                  append: true,
                },
@@ -268,7 +268,7 @@ index e7710d7..c57a027 100644
            <Box direction="Column" gap="100" alignItems="Center">
              <Text size="H3" priority="400" align="Center">
 -              Welcome to Cinny
-+              Welcome to BC Chat
++              Welcome to Chat
              </Text>
              <Text size="T300" priority="400" align="Center">
                Choose an account to continue.
@@ -281,7 +281,7 @@ index 5bd5dec..3790769 100644
            <AuthLogo />
            <Box grow="Yes">
 -            <Text size="H3">Cinny</Text>
-+            <Text size="H3">BC Chat</Text>
++            <Text size="H3">Chat</Text>
            </Box>
            {sessions.length > 0 && (
              <Chip
@@ -314,7 +314,7 @@ index bc9549b..e48af0a 100644
 +        icon: LogoPNG,
          badge: LogoSVG,
 -        body: 'You have unread notifications in Cinny.',
-+        body: 'You have unread notifications in BC Chat.',
++        body: 'You have unread notifications in Chat.',
          silent: true,
          tag: 'cinny-messages',
        });
@@ -338,7 +338,7 @@ index 0bb6cc5..ea604db 100644
 -            icon={<img width="70" height="70" src={CinnySVG} alt="Cinny Logo" />}
 -            title="Welcome to Cinny"
 +            icon={<Logo size="70" />}
-+            title="Welcome to BC Chat"
++            title="Welcome to Chat"
              subTitle={
                <span>
 -                Yet another matrix client.{' '}
@@ -373,17 +373,17 @@ index b523deb..ce5c542 100644
  
    if (browserName && osName) {
 -    return `Cinny Web - ${ua().browser.name} (${ua().os.name})`;
-+    return `BC Chat Web - ${ua().browser.name} (${ua().os.name})`;
++    return `Chat Web - ${ua().browser.name} (${ua().os.name})`;
    }
    if (browserName) {
 -    return `Cinny Web - ${ua().browser.name}`;
-+    return `BC Chat Web - ${ua().browser.name}`;
++    return `Chat Web - ${ua().browser.name}`;
    }
    if (osName) {
 -    return `Cinny Web (${ua().os.name})`;
-+    return `BC Chat Web (${ua().os.name})`;
++    return `Chat Web (${ua().os.name})`;
    }
  
 -  return 'Cinny Web';
-+  return 'BC Chat Web';
++  return 'Chat Web';
  };

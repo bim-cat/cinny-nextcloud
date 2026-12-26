@@ -11,4 +11,4 @@ Util::addScript(Application::APP_ID, 'cinny-main');
 Util::addStyle(Application::APP_ID, 'main');
 ?>
 
-<iframe id="cinny-iframe" title="BC Chat" allow="camera; microphone; display-capture; autoplay; fullscreen; clipboard-read; clipboard-write"></iframe>
+<iframe id="cinny-iframe" title="Chat" allow="camera; microphone; display-capture; autoplay; fullscreen; clipboard-read; clipboard-write"></iframe>

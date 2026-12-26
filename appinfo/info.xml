@@ -2,14 +2,14 @@
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
     <id>cinny</id>
-    <name>BC Chat</name>
+    <name>Chat</name>
     <summary>Matrix chat integrated into Nextcloud, based on Cinny</summary>
-    <description><![CDATA[BC Chat brings the Matrix client [Cinny](https://cinny.in) into Nextcloud. Join the Matrix decentralized communication network.
+    <description><![CDATA[Chat brings the Matrix client [Cinny](https://cinny.in) into Nextcloud. Join the Matrix decentralized communication network.
 
 This app contains only the client. You need an account on a Matrix homeserver, either your own or a public one.
 
 This project is not affiliated with or endorsed by the Cinny project. The upstream project can be found at [https://github.com/cinnyapp/cinny](https://github.com/cinnyapp/cinny).]]></description>
-    <version>0.2.0</version>
+    <version>0.2.1</version>
     <licence>agpl</licence>
     <author>Dr Serge Victor</author>
     <namespace>Cinny</namespace>
@@ -27,7 +27,7 @@ This project is not affiliated with or endorsed by the Cinny project. The upstre
     </settings>
     <navigations>
         <navigation>
-            <name>BC Chat</name>
+            <name>Chat</name>
             <route>cinny.app.index</route>
             <icon>app.svg</icon>
         </navigation>

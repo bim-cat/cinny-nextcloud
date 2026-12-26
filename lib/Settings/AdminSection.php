@@ -21,7 +21,7 @@ class AdminSection implements IIconSection {
 	}
 
 	public function getName(): string {
-		return 'BC Chat';
+		return 'Chat';
 	}
 
 	public function getPriority(): int {
